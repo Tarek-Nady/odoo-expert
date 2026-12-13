@@ -5,7 +5,7 @@ Tarek Nady Mansour
 Senior Odoo Systems Engineer  
 Cairo, Egypt · Remote-ready  
 tarek.nady98@gmail.com · +20 010 6406 8366  
-LinkedIn: linkedin.com/in/tarek-nady-447aa3158  
+LinkedIn: linkedin.com/in/tarek-nady-94091b421  
 GitHub: github.com/Tarek-Nady  
 Portfolio: https://tarek-nady.github.io/odoo-expert/
 

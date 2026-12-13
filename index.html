@@ -228,6 +228,63 @@
             </p>
             <p class="win">Benefit: one system for ops + money, not three tools taped together.</p>
           </article>
+
+          <article class="idea reveal">
+            <div class="idea-top">
+              <span class="idea-num">Idea 09</span>
+              <span class="idea-tag">Markt Prime · Supermarket POS</span>
+            </div>
+            <h3>Call-center refunds without opening the cashier till</h3>
+            <p>
+              Phone agents refund from the original receipt barcode only — no price edits, no full catalog,
+              scale barcodes with 3-decimal weight, and payment into a dedicated refund cashbox —
+              built as a normal POS refund with shop rules, not a second parallel system.
+            </p>
+            <p class="win">Benefit: customers get money back fast; cashiers stay focused on the queue.</p>
+          </article>
+
+          <article class="idea reveal">
+            <div class="idea-top">
+              <span class="idea-num">Idea 10</span>
+              <span class="idea-tag">Markt Prime · Live offers</span>
+            </div>
+            <h3>Offers calculate on the till — price changes sync live</h3>
+            <p>
+              Pack deals and loyalty offers run inside the cashier browser (no server round-trip per scan).
+              When the office changes a price or offer, only the changed records push to open tills
+              with Live Sync — small batches so the screen never freezes.
+            </p>
+            <p class="win">Benefit: promotions go live in minutes; tills stay fast at peak hour.</p>
+          </article>
+
+          <article class="idea reveal">
+            <div class="idea-top">
+              <span class="idea-num">Idea 11</span>
+              <span class="idea-tag">Que → Alkhayal</span>
+            </div>
+            <h3>Mobile app orders that finish the full sales pipeline</h3>
+            <p>
+              On the <strong>Alkhayal</strong> Odoo 19 database, Que mobile orders hit a sync API and must become
+              a real sale: partner → confirm → delivery → invoice → payment — not stop as a lonely quotation.
+              I harden that pipeline for stock edge cases, bank-trust posting, and concurrency so field sales
+              money lands in accounting automatically.
+            </p>
+            <p class="win">Benefit: every Que order becomes cash and stock truth — not a stuck draft.</p>
+          </article>
+
+          <article class="idea reveal">
+            <div class="idea-top">
+              <span class="idea-num">Idea 12</span>
+              <span class="idea-tag">LoyaPro → Geel</span>
+            </div>
+            <h3>Loyalty that cashiers and marketing both trust</h3>
+            <p>
+              On the <strong>Geel Optical</strong> database, LoyaPro connects both ways: cashiers redeem order /
+              product / global discounts in POS with “You saved X” on the receipt; LoyaPro pulls products
+              and customers; every paid order pushes back with retry, audit log, and manual replay.
+            </p>
+            <p class="win">Benefit: loyalty drives repeat visits without breaking POS speed or books.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -244,6 +301,38 @@
         </header>
 
         <div class="story-list reveal">
+          <article class="story">
+            <div class="story-label">Alkhayal · Que</div>
+            <div>
+              <h3>Que mobile → Odoo sales pipeline that must complete</h3>
+              <p>
+                Integrated Que into the Alkhayal Odoo 19 database via mobile sync API so each app order
+                runs the full path to paid invoice — diagnosing stuck quotations, out-of-stock lines,
+                untrusted bank accounts blocking post, and concurrent stock locks under peak load.
+              </p>
+            </div>
+          </article>
+          <article class="story">
+            <div class="story-label">Geel · LoyaPro</div>
+            <div>
+              <h3>LoyaPro loyalty live inside Geel Optical POS</h3>
+              <p>
+                Bidirectional LoyaPro on the Geel database: in-POS redeem flows, partner loyalty codes,
+                inbound product/customer APIs, outbound order webhooks with queue + retry + audit —
+                so marketing points and cashier discounts stay one story.
+              </p>
+            </div>
+          </article>
+          <article class="story">
+            <div class="story-label">Markt Prime</div>
+            <div>
+              <h3>Saudi supermarket POS rules that survive upgrades</h3>
+              <p>
+                Call-center refunds, Arabic backend receipts, live offer sync, and soft till refresh —
+                each as a proper inherit addon on Odoo 19, never a core hack that dies on upgrade day.
+              </p>
+            </div>
+          </article>
           <article class="story">
             <div class="story-label">Trading · Odoo 19</div>
             <div>
@@ -350,8 +439,9 @@
             <h3>Senior Odoo Developer</h3>
             <p class="tl-role">Abdulaal IT Solutions</p>
             <ul>
-              <li>Enterprise trading customs on Odoo 19 (branches, credit, Arabic finance, landed costs)</li>
-              <li>POS reliability &amp; self-order features · Salla stock analysis · rental &amp; education solutions</li>
+              <li>Que ↔ Alkhayal mobile sales pipeline · LoyaPro ↔ Geel Optical loyalty</li>
+              <li>Markt Prime supermarket POS (call-center refunds, live offers &amp; till sync)</li>
+              <li>Enterprise trading customs · Salla stock analysis · rental &amp; education solutions</li>
               <li>Upgrades and long-term ownership across 15 → 19</li>
             </ul>
           </article>
@@ -401,7 +491,7 @@
             <p>Direct lines — happy to intro-call.</p>
             <a class="contact-link" href="mailto:tarek.nady98@gmail.com">tarek.nady98@gmail.com <span>Email</span></a>
             <a class="contact-link" href="tel:+2001064068366">+20 010 6406 8366 <span>Phone</span></a>
-            <a class="contact-link" href="https://www.linkedin.com/in/tarek-nady-447aa3158/" target="_blank" rel="noopener">LinkedIn <span>Profile</span></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/tarek-nady-94091b421/" target="_blank" rel="noopener">LinkedIn <span>Profile</span></a>
             <a class="contact-link" href="https://github.com/Tarek-Nady" target="_blank" rel="noopener">GitHub <span>Code</span></a>
           </div>
         </div>
