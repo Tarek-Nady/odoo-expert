@@ -1,27 +1,27 @@
 /* Tarek Nady — Odoo Systems Portfolio
-   Direction: Precision atelier / cool mist / teal wire / Syne + Source Sans 3 */
+   Direction: Enterprise atelier — navy / steel blue / IBM Plex + Libre Franklin */
 
 :root {
-  --bg: #E7ECF1;
-  --bg-2: #F3F6F9;
-  --bg-ink: #0A1320;
-  --ink: #0A1320;
-  --ink-soft: #3D4A5C;
-  --ink-faint: #6B7789;
-  --line: rgba(10, 19, 32, 0.12);
-  --line-strong: rgba(10, 19, 32, 0.22);
-  --accent: #0F766E;
-  --accent-2: #0D9488;
-  --accent-soft: rgba(15, 118, 110, 0.12);
-  --signal: #C2410C;
-  --glow: rgba(13, 148, 136, 0.35);
+  --bg: #EEF1F5;
+  --bg-2: #F7F8FA;
+  --bg-ink: #0B1524;
+  --ink: #0B1524;
+  --ink-soft: #3A4658;
+  --ink-faint: #667589;
+  --line: rgba(11, 21, 36, 0.10);
+  --line-strong: rgba(11, 21, 36, 0.18);
+  --accent: #1B4F8A;
+  --accent-2: #2563A8;
+  --accent-soft: rgba(27, 79, 138, 0.10);
+  --signal: #9A6B2F;
+  --glow: rgba(37, 99, 168, 0.28);
   --radius: 2px;
   --max: 1180px;
   --nav-h: 72px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-display: "Syne", system-ui, sans-serif;
-  --font-body: "Source Sans 3", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Libre Franklin", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 *,
@@ -204,9 +204,9 @@ body::before {
   align-items: stretch;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 80% 60% at 85% 40%, rgba(15, 118, 110, 0.14), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(194, 65, 12, 0.06), transparent 50%),
-    linear-gradient(165deg, #DDE5EC 0%, var(--bg) 45%, #E4EAF0 100%);
+    radial-gradient(ellipse 80% 60% at 85% 40%, rgba(27, 79, 138, 0.12), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(154, 107, 47, 0.06), transparent 50%),
+    linear-gradient(165deg, #E2E7EE 0%, var(--bg) 45%, #E8ECF1 100%);
 }
 
 .hero-grid {
@@ -482,7 +482,7 @@ body::before {
   font-size: clamp(1.35rem, 2.5vw, 1.85rem);
   font-weight: 750;
   letter-spacing: -0.02em;
-  color: #5EEAD4;
+  color: #8EB6E8;
   margin-bottom: 0.15rem;
 }
 
@@ -886,7 +886,7 @@ body::before {
   right: -60px;
   bottom: -60px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(94, 234, 212, 0.2), transparent 70%);
+  background: radial-gradient(circle, rgba(142, 182, 232, 0.22), transparent 70%);
   pointer-events: none;
 }
 
@@ -913,7 +913,7 @@ body::before {
   display: block;
   font-family: var(--font-display);
   font-size: 1.75rem;
-  color: #5EEAD4;
+  color: #8EB6E8;
   letter-spacing: -0.02em;
 }
 
@@ -979,7 +979,7 @@ body::before {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(15, 118, 110, 0.16), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(27, 79, 138, 0.14), transparent 55%),
     var(--bg);
 }
 
@@ -1094,6 +1094,183 @@ body::before {
   font-weight: 600;
 }
 
+/* —— Version labs (Odoo 19 / 18) —— */
+.version-band {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+.version-pill {
+  padding: 0.2rem 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  letter-spacing: 0.06em;
+}
+
+.addon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line-strong);
+  border: 1px solid var(--line-strong);
+  margin-top: 2rem;
+}
+
+.addon-cell {
+  background: var(--bg-2);
+  padding: 1.15rem 1.1rem;
+  min-height: 7.5rem;
+}
+
+.addon-cell:hover {
+  background: #fff;
+}
+
+.addon-cell code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+  word-break: break-all;
+}
+
+.addon-cell strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+}
+
+.addon-cell p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.lab-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+  margin-top: 1.5rem;
+}
+
+.lab-row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1.25rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.lab-row .lab-ver {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
+  padding-top: 0.2rem;
+}
+
+.lab-row h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.lab-row p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  max-width: 68ch;
+}
+
+.layer-stack {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.layer {
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.55);
+  padding: 1rem;
+}
+
+.layer h4 {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.55rem;
+}
+
+.layer ul {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.layer li {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  padding-left: 0.7rem;
+  position: relative;
+}
+
+.layer li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 1.5px;
+  background: var(--accent);
+}
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line-strong);
+  border: 1px solid var(--line-strong);
+  margin-top: 2rem;
+}
+
+.stats-strip div {
+  background: var(--bg-ink);
+  color: var(--bg-2);
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.stats-strip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: #8EB6E8;
+  letter-spacing: -0.02em;
+}
+
+.stats-strip span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 248, 250, 0.55);
+}
+
 /* —— Mobile —— */
 @media (max-width: 960px) {
   .hero .container {
@@ -1141,7 +1318,19 @@ body::before {
 
   .stack-wrap,
   .contact-panel,
-  .video-grid {
+  .video-grid,
+  .addon-grid,
+  .layer-stack,
+  .stats-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .addon-grid {
     grid-template-columns: 1fr;
   }
 

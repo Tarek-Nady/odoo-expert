@@ -13,11 +13,13 @@ Use these markdown sources in [Google NotebookLM](https://notebooklm.google.com/
 
 | Notebook | Sources | Suggested title |
 |---|---|---|
-| SmartSales Field POS | `01-smartsales-field-pos.md` | How Tarek rebuilt Odoo POS for field sales |
-| POS Intelligence | `02-pos-product-intelligence.md` | In-checkout product recommendations in Odoo |
-| Fiscal & Integrations | `03-eta-salla-integrations.md` | ETA Egypt + Salla bridges |
-| Career narrative | `04-career-narrative.md` | Why hire Tarek Nady for senior Odoo |
+| Etihad Kayan Odoo 19 | `06-etihad-kayan-odoo19.md` | 12-addon Enterprise architecture |
+| Odoo 18 diagnose lab | `07-odoo18-investigation-lab.md` | Production POS/stock forensics |
 | Odoo 19 POS depth | `05-odoo19-pos-depth.md` | Enterprise POS architecture fluency |
+| Career narrative | `04-career-narrative.md` | Why hire Tarek Nady for senior Odoo |
+| SmartSales Field POS | `01-smartsales-field-pos.md` | Field POS rebuild |
+| POS Intelligence | `02-pos-product-intelligence.md` | In-checkout recommendations |
+| Fiscal & Integrations | `03-eta-salla-integrations.md` | ETA Egypt + Salla bridges |
 
 ## Tip
 
