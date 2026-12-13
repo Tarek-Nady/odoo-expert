@@ -1,4 +1,6 @@
 (() => {
+  document.documentElement.classList.add("js");
+
   const nav = document.querySelector(".site-nav");
   const toggle = document.querySelector(".nav-toggle");
   const links = document.querySelector(".nav-links");
