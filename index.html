@@ -1,512 +1,640 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OdooExpert | Creative ERP Solutions</title>
-    <!-- Font Awesome for icons -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
-    <style>
-        /* Modern, optimistic color palette */
-        :root {
-            --primary: #2B59C3;
-            /* Bright blue - represents trust and stability */
-            --secondary: #36B37E;
-            /* Fresh green - symbolizes growth */
-            --accent: #FF7C7C;
-            /* Soft coral - adds warmth */
-            --success: #00BFA6;
-            /* Turquoise - positive actions */
-            --light: #F7FAFC;
-            /* Clean background */
-            --dark: #2D3748;
-            /* Soft black for text */
-            --gradient-1: #2B59C3;
-            /* Gradient start */
-            --gradient-2: #36B37E;
-            /* Gradient end */
-        }
-
-        /* Base styles and resets */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            line-height: 1.6;
-            color: var(--dark);
-            background: var(--light);
-        }
-
-        /* Container for consistent width */
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Modern floating header */
-        header {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 3rem;
-        }
-
-        .nav-links a {
-            color: var(--dark);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 1.1rem;
-            position: relative;
-            padding: 0.5rem 0;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Dynamic hero section */
-        .hero {
-            min-height: 75vh;
-            background: linear-gradient(135deg, rgba(43, 89, 195, 0.95), rgba(54, 179, 126, 0.95)),
-                url('/api/placeholder/1920/1080') center/cover;
-            display: flex;
-            align-items: center;
-            position: relative;
-            color: white;
-        }
-
-        .hero-content {
-            max-width: 800px;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease;
-        }
-
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            opacity: 0.9;
-            animation: fadeInUp 1s ease 0.2s;
-        }
-
-        /* Expertise section with cards */
-        .expertise {
-            padding: 4rem 0;
-            background: white;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 4rem;
-            color: var(--primary);
-        }
-
-        .expertise-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .expertise-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .expertise-card:hover {
-            transform: translateY(-10px);
-        }
-
-        /* Project showcase section */
-        .projects {
-            padding: 4rem 0;
-            background: var(--light);
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 12px;
-            width: 100%;
-            height: 100%;
-            margin: 50px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-
-
-        .project-media iframe {
-            position: relative;
-            top: 0;
-            left: 0;
-            width: 100%;
-            margin-bottom: -130px;
-            height: 100%;
-            height: 500px;
-            max-height: 500px;
-            object-fit: contain;
-        }
-
-        .project-content {
-            padding: 2rem;
-        }
-
-        /* Contact section */
-        .contact {
-            padding: 5rem 0;
-            background: white;
-        }
-
-        .contact-form {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 3rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        input,
-        textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 2px solid #eee;
-            border-radius: 8px;
-            transition: border-color 0.3s ease;
-        }
-
-        input:focus,
-        textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        button {
-            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
-            color: white;
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            font-weight: 500;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark);
-            color: white;
-            padding: 3rem 0;
-            text-align: center;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.9rem;
-            margin-top: 1.1rem;
-        }
-
-        .social-links a {
-            color: white;
-            font-size: 2.1rem;
-            transition: transform 0.3s ease;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Mobile responsiveness */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero p {
-                font-size: 1.2rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarek Nady — Senior Odoo Systems Engineer</title>
+  <meta name="description" content="Senior Odoo developer building POS, accounting, integrations, and upgrades across Odoo 15–19. SmartSales field POS, Salla, ETA e-invoicing, construction, and enterprise architecture." />
+  <meta name="author" content="Tarek Nady Mansour" />
+  <meta name="theme-color" content="#0A1320" />
+  <meta property="og:title" content="Tarek Nady — Senior Odoo Systems Engineer" />
+  <meta property="og:description" content="I design the systems businesses run on. Deep Odoo engineering across POS, accounting, integrations, and version upgrades." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tarek-nady.github.io/odoo-expert/" />
+  <link rel="canonical" href="https://tarek-nady.github.io/odoo-expert/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
 </head>
-
 <body>
-    <!-- Navigation Header -->
-    <header>
-        <nav class="container">
-            <a href="#" class="logo">
-                <i class="fas fa-code"></i>
-                OdooExpert
-            </a>
-            <div class="nav-links">
-                <a href="#expertise">Expertise</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </nav>
-    </header>
+  <header class="site-nav" role="banner">
+    <div class="container">
+      <a class="brand" href="#top" aria-label="Tarek Nady home">
+        <span class="brand-mark" aria-hidden="true">TN</span>
+        Tarek Nady
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#systems">Systems</a>
+        <a href="#depth">Depth</a>
+        <a href="#path">Path</a>
+        <a href="#proof">Stack</a>
+        <a href="#demos">Demos</a>
+        <a class="nav-cta" href="#contact">Hire me</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container hero-content">
-            <h1>Building Better Business Solutions</h1>
-            <p>Expert Odoo development to transform your business processes</p>
-            <a href="#contact" class="cta-button"
-                style="display: inline-block; padding: 1rem 2rem; background: white; color: var(--primary); text-decoration: none; border-radius: 8px; font-weight: 500;">Start
-                Your Project</a>
+  <main id="top">
+    <!-- HERO: brand + one headline + one lede + CTAs + dominant system visual -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-copy">
+          <p class="hero-kicker">Senior Odoo Systems Engineer · Cairo / Remote</p>
+          <h1 class="hero-brand">Tarek<span>Nady</span></h1>
+          <p class="hero-headline">I design the systems businesses run on.</p>
+          <p class="hero-lede">
+            Deep Odoo engineering across Point of Sale, accounting, inventory, and integrations —
+            from greenfield modules to production upgrades through Odoo&nbsp;19.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Start a conversation</a>
+            <a class="btn btn-ghost" href="#systems">See signature systems</a>
+          </div>
         </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="system-canvas">
+            <svg viewBox="0 0 560 480" role="img" aria-label="Animated Odoo systems architecture">
+              <defs>
+                <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0F766E" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#0A1320" stop-opacity="0.5" />
+                </linearGradient>
+              </defs>
+              <!-- wires -->
+              <path class="wire" d="M90 120 L220 200 L340 140 L460 220" fill="none" stroke="#0F766E" stroke-width="1.5" opacity="0.7" />
+              <path class="wire wire-fast" d="M120 360 L240 280 L360 340 L450 260" fill="none" stroke="#C2410C" stroke-width="1.2" opacity="0.45" />
+              <path class="wire" d="M280 80 L280 400" fill="none" stroke="rgba(10,19,32,0.2)" stroke-width="1" />
+              <!-- nodes -->
+              <g font-family="JetBrains Mono, monospace" font-size="11" fill="#3D4A5C">
+                <rect x="48" y="88" width="100" height="56" fill="#F3F6F9" stroke="#0A1320" stroke-width="1.2" />
+                <text x="64" y="114">POS UI</text>
+                <text x="64" y="130" fill="#0F766E">OWL · IndexedDB</text>
+
+                <rect x="200" y="172" width="110" height="56" fill="#0A1320" stroke="#0F766E" stroke-width="1.5" />
+                <text x="216" y="198" fill="#5EEAD4">ODOO CORE</text>
+                <text x="216" y="214" fill="rgba(243,246,249,0.65)">ORM · Bus · RPC</text>
+
+                <rect x="380" y="100" width="110" height="56" fill="#F3F6F9" stroke="#0A1320" stroke-width="1.2" />
+                <text x="396" y="126">Accounting</text>
+                <text x="396" y="142" fill="#0F766E">Tax · Reconcile</text>
+
+                <rect x="70" y="320" width="110" height="56" fill="#F3F6F9" stroke="#0A1320" stroke-width="1.2" />
+                <text x="86" y="346">Field Sync</text>
+                <text x="86" y="362" fill="#C2410C">Offline · GPS</text>
+
+                <rect x="300" y="310" width="110" height="56" fill="#F3F6F9" stroke="#0A1320" stroke-width="1.2" />
+                <text x="316" y="336">Integrations</text>
+                <text x="316" y="352" fill="#0F766E">Salla · ETA · API</text>
+
+                <rect x="420" y="240" width="90" height="48" fill="#F3F6F9" stroke="#0A1320" stroke-width="1.2" />
+                <text x="434" y="262">Inventory</text>
+                <text x="434" y="276" fill="#0F766E">Stock · BOM</text>
+              </g>
+              <circle class="node-pulse" cx="220" cy="200" r="5" fill="#0F766E" />
+              <circle class="node-pulse-2" cx="340" cy="140" r="5" fill="#0F766E" />
+              <circle class="node-pulse-3" cx="240" cy="280" r="5" fill="#C2410C" />
+            </svg>
+            <div class="system-label">Live architecture · POS ↔ Core ↔ Ledger</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">Scroll<i></i></div>
     </section>
 
-
-    <!-- Expertise Section -->
-    <section id="expertise" class="expertise">
-        <div class="container">
-            <h2 class="section-title">Core Expertise</h2>
-            <div class="expertise-grid">
-                <div class="expertise-card">
-                    <h3>Enterprise-Grade Development</h3>
-                    <p>Delivering high-impact Odoo solutions that drive ROI with 100+ successful implementations and
-                        certified expertise in Python, XML, and JavaScript.</p>
-                </div>
-
-                <div class="expertise-card">
-                    <h3>System Integration Master</h3>
-                    <p>Seamlessly connect Odoo with your existing tools - from CRM to payment gateways. Proven track
-                        record of reducing operational costs by 40% through smart integrations.</p>
-                </div>
-
-                <div class="expertise-card">
-                    <h3>Process Automation Expert</h3>
-                    <p>Transform manual workflows into automated systems. Helped businesses save 30+ hours weekly
-                        through intelligent Odoo automation and custom module development.</p>
-                </div>
-
-                <div class="expertise-card">
-                    <h3>Technical Architecture</h3>
-                    <p>Strategic consulting to build scalable Odoo solutions. Specialized in performance optimization
-                        that increased system efficiency by 60% for enterprise clients.</p>
-                </div>
-            </div>
+    <section class="signals" aria-label="Key signals">
+      <div class="container">
+        <div class="signal">
+          <strong data-count="5" data-suffix="+">0+</strong>
+          <span>Years shipping Odoo</span>
         </div>
+        <div class="signal">
+          <strong>15→19</strong>
+          <span>Version upgrades owned</span>
+        </div>
+        <div class="signal">
+          <strong data-count="30" data-suffix="+">0+</strong>
+          <span>Custom modules built</span>
+        </div>
+        <div class="signal">
+          <strong>POS</strong>
+          <span>Field · Retail · Sync</span>
+        </div>
+        <div class="signal">
+          <strong>1000+</strong>
+          <span>Algorithmic problems solved</span>
+        </div>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Our Projects</h2>
-            <div class="project-grid">
-                <!-- Add your project cards here -->
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Invoice Reports Design in accounting module</h3>
-                        <p>Custom-built professional invoice template design showcasing dynamic layouts, automated tax
-                            calculations, and multi-currency support - helping businesses create branded, compliant
-                            financial documents that impressed their clients</p>
-                    </div>
+    <!-- SYSTEMS -->
+    <section class="section" id="systems">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">01 — Signature systems</p>
+          <h2 class="section-title">Work that proves depth, not buzzwords.</h2>
+          <p class="section-lede">
+            Real production systems from my workspace — field sales POS, fiscal compliance,
+            commerce connectors, and full-stack business modules I designed and shipped.
+          </p>
+        </header>
 
-                    <div class="project-media">
-                        <iframe width="560" height="315"
-                            src="https://www.youtube.com/embed/8gIbKI1tD1E?si=xjMVgvqJjfGhplWZ&amp;start=10"
-                            title="YouTube video player" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
-
-                </div>
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Online and offline salesman application in pos</h3>
-                        <p>Developed a robust Point of Sale solution enabling seamless offline operations, real-time
-                            inventory sync, and mobile sales tracking - resulting in 40% faster order processing and
-                            zero data loss during internet outages.</p>
-                    </div>
-                    <div class="project-media">
-                        <iframe width="560" height="315"
-                            src="https://www.youtube.com/embed/bckkXJNauHM?si=iEYz7hF7rmLEtXwj"
-                            title="YouTube video player" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
-
-                </div>
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Website Development in odoo</h3>
-                        <p>Engineered responsive e-commerce solutions with custom themes, dynamic product catalogs, and
-                            integrated payment gateways - delivering a 75% increase in online sales conversion and
-                            reducing page load times by 45% through optimized performance.</p>
-                    </div>
-                    <div class="project-media">
-                        <iframe width="560" height="315"
-                            src="https://www.youtube.com/embed/rlKkxpV3ZFo?si=nnwv6mkm1Cs6klUD"
-                            title="YouTube video player" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Share your pricelists for multi company in sales module</h3>
-                        <p>Implemented an advanced multi-company pricelist sharing system enabling seamless price
-                            synchronization across different business units - resulting in 50% faster price updates,
-                            eliminated pricing inconsistencies, and streamlined operations for companies managing
-                            multiple brands under one umbrella.</p>
-                    </div>
-                    <div class="project-media">
-                        <iframe width="560" height="315"
-                            src="https://www.youtube.com/embed/8Loy1FqW7mU?si=-NXasBsHR2_UQme6&amp;start=40"
-                            title="YouTube video player" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Manage your cheque cycle completey in your hand</h3>
-                        <p>Developed a comprehensive cheque management system with automated tracking, multi-stage
-                            approval workflows, and real-time status monitoring - reducing processing time by 65% and
-                            providing 100% accuracy in cheque reconciliation while maintaining full compliance with
-                            banking regulations.</p>
-                    </div>
-                    <div class="project-media">
-                        <iframe width="560" height="315"
-                            src="https://www.youtube.com/embed/tuV8v17WZaw?si=ouSys4ibZEAh0EBN&amp;start=40"
-                            title="YouTube video player" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Make your report as dashboard for analysis and statistics</h3>
-                        <p>Created dynamic business intelligence dashboards with real-time KPI tracking, interactive
-                            data visualization, and customizable reporting tools - enabling executives to make
-                            data-driven decisions 80% faster and increasing operational efficiency through actionable
-                            insights across all business units.</p>
-                    </div>
-                    <div class="project-media">
-                        <iframe width="560" height="315"
-                            src="https://www.youtube.com/embed/kx1WvCQN4Co?si=aJ8R5dQTmObRk5Em&amp;start=40"
-                            title="YouTube video player" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
-                </div>
+        <div class="systems-list">
+          <article class="system reveal" id="sys-smartsales">
+            <div class="system-index">01 / 06</div>
+            <div class="system-body">
+              <h3>SmartSales Field POS</h3>
+              <div class="system-meta">
+                <span class="tag tag-accent">Point of Sale</span>
+                <span class="tag">OWL</span>
+                <span class="tag">Offline-first</span>
+                <span class="tag">GPS geofence</span>
+              </div>
+              <p>
+                Rebuilt Odoo POS into a salesman-visit engine: one salesman per session, van stock,
+                visit capture with cancel reasons, live location for rep and customer, and geofenced
+                visit unlock only inside a configured radius — online or offline.
+              </p>
+              <ul class="system-points">
+                <li>Per-salesman dashboards: daily / weekly / monthly target vs achieved</li>
+                <li>Target definition model tied to products, period, and HR</li>
+                <li>Van stock visibility inside the POS interface</li>
+                <li>Permissioned customer location updates from the field</li>
+              </ul>
+              <div class="system-foot">
+                <p class="system-result">Built at Apps-Masters · Python · JS · POS inheritance</p>
+                <a class="system-link" href="#sys-smartsales" data-toggle-system="sys-smartsales" aria-expanded="false">Show proof →</a>
+              </div>
+              <figure class="system-media">
+                <img src="assets/img/city-stars.jpg" alt="Retail operations context for field and store sales systems" loading="lazy" />
+                <figcaption>Field + store operations context — SmartSales / retail delivery systems</figcaption>
+              </figure>
             </div>
+          </article>
+
+          <article class="system reveal" id="sys-recommend">
+            <div class="system-index">02 / 06</div>
+            <div class="system-body">
+              <h3>POS Product Intelligence</h3>
+              <div class="system-meta">
+                <span class="tag tag-accent">Recommendation engine</span>
+                <span class="tag">Analytics</span>
+                <span class="tag">POS UI</span>
+              </div>
+              <p>
+                In-POS product analysis dashboard: same-category peers (±20% price), frequently
+                co-sold companions, and cart-viewed products — scored 30% views / 70% sold, with
+                backend tree/form management for each signal.
+              </p>
+              <ul class="system-points">
+                <li>Three live recommendation panels inside checkout</li>
+                <li>Weighted scoring for actionable upsells</li>
+                <li>Admin views for co-occurrence and affinity data</li>
+                <li>Module: pos_smart_suggest / recommendation_products</li>
+              </ul>
+              <div class="system-foot">
+                <p class="system-result">Shipped as production POS addon · GitHub published</p>
+                <a class="system-link" href="https://github.com/Tarek-Nady/recommendation_products_module_point_of_sale" target="_blank" rel="noopener">View repository →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="system reveal" id="sys-eta">
+            <div class="system-index">03 / 06</div>
+            <div class="system-body">
+              <h3>Egypt ETA Fiscal Receipt Stack</h3>
+              <div class="system-meta">
+                <span class="tag tag-accent">Compliance</span>
+                <span class="tag">POS ↔ Tax authority</span>
+                <span class="tag">REST</span>
+              </div>
+              <p>
+                End-to-end e-receipt integration for Egyptian Tax Authority flows — bridging POS
+                orders and accounting documents into a compliant submission pipeline with SDK-aligned
+                payloads and robust error handling.
+              </p>
+              <ul class="system-points">
+                <li>e_receipt_integration + eta_receipt_integration modules</li>
+                <li>POS gift receipt variants across v15 / v16</li>
+                <li>Postman suites for Egyptian eInvoicing SDK</li>
+                <li>Employee stamping on POS order lines</li>
+              </ul>
+              <div class="system-foot">
+                <p class="system-result">Protech · fiscal-critical retail systems</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="system reveal" id="sys-salla">
+            <div class="system-index">04 / 06</div>
+            <div class="system-body">
+              <h3>Salla ↔ Odoo Commerce Bridge</h3>
+              <div class="system-meta">
+                <span class="tag tag-accent">Integration</span>
+                <span class="tag">Odoo 19</span>
+                <span class="tag">Data repair</span>
+              </div>
+              <p>
+                Connector work and production diagnostics for Salla storefronts syncing into Odoo —
+                including stock/cross-warehouse consistency checks, bundle order fixes, and surgical
+                data-repair scripts against live databases.
+              </p>
+              <ul class="system-points">
+                <li>salla_connector + bi_salla_odoo_connector experience</li>
+                <li>Diff checks between Salla and Odoo stock truth</li>
+                <li>WhatsApp marketing + commerce ops at Abdulaal</li>
+                <li>Scripted repair for bundle and cross-stock edge cases</li>
+              </ul>
+              <div class="system-foot">
+                <p class="system-result">Abdulaal IT Solutions · Bahrain remote · Odoo 18/19</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="system reveal" id="sys-build">
+            <div class="system-index">05 / 06</div>
+            <div class="system-body">
+              <h3>Construction &amp; Rental Platforms</h3>
+              <div class="system-meta">
+                <span class="tag tag-accent">Greenfield</span>
+                <span class="tag">Odoo 18</span>
+                <span class="tag">Multi-app</span>
+              </div>
+              <p>
+                Built construction project management from scratch (materials, equipment, workers,
+                payment requests, risk, overhead, profitability) and delivered complete customized
+                rental solutions — cars and property — with contracts, recurring invoices, and ops flows.
+              </p>
+              <ul class="system-points">
+                <li>Author: Construction System 18.0.1.0.0</li>
+                <li>Depends: stock, analytic, HR, purchase, sale, portal</li>
+                <li>Cheque cycle management (sender + receiver)</li>
+                <li>BOM alternatives for manufacturing components</li>
+              </ul>
+              <div class="system-foot">
+                <p class="system-result">Protech + Abdulaal · full package ownership</p>
+                <a class="system-link" href="#sys-build" data-toggle-system="sys-build" aria-expanded="false">Show proof →</a>
+              </div>
+              <figure class="system-media">
+                <img src="assets/img/sales-invoice.jpeg" alt="Custom sales invoice report layout produced in Odoo" loading="lazy" />
+                <figcaption>Custom QWeb sales invoice — branded layout, bilingual footer, fiscal totals</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="system reveal" id="sys-reports">
+            <div class="system-index">06 / 06</div>
+            <div class="system-body">
+              <h3>Operational Reporting &amp; Trackers</h3>
+              <div class="system-meta">
+                <span class="tag tag-accent">QWeb / Excel</span>
+                <span class="tag">Inventory</span>
+                <span class="tag">openpyxl</span>
+              </div>
+              <p>
+                Advanced report engines: product input/output trackers across the full stock lifecycle,
+                dynamic Excel salary reports with charts and selectable fields, map view for contacts,
+                and branded multi-language POS receipts.
+              </p>
+              <ul class="system-points">
+                <li>Dynamic openpyxl exports with images &amp; statistics</li>
+                <li>Leaflet/OS map view type for partner geo data</li>
+                <li>Arabic/English POS receipts with watermark &amp; VAT</li>
+                <li>Multi-company pricelist sharing patterns</li>
+              </ul>
+              <div class="system-foot">
+                <p class="system-result">Client-facing documents that survive audit and brand review</p>
+                <a class="system-link" href="#sys-reports" data-toggle-system="sys-reports" aria-expanded="false">Show proof →</a>
+              </div>
+              <figure class="system-media">
+                <img src="assets/img/pos-receipt.jpeg" alt="Bilingual branded POS receipt with VAT" loading="lazy" />
+                <figcaption>Production POS receipt — bilingual, branded, VAT-aware</figcaption>
+              </figure>
+            </div>
+          </article>
         </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get in Touch</h2>
-            <div class="contact-form">
-                <form action="https://formsubmit.co/5ac89285ba725205f70960639e9c3123" method="POST" target="_blank">
-                    <div class="form-group">
-                        <input type="text" name="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
-                    </div>
-                    <input type="hidden" name="_next" value="https://Tarek-Nady.github.io/odoo-expert/thank-you.html">
-                    <button type="submit">Send Message</button>
-                </form>
-            </div>
+    <!-- DEPTH -->
+    <section class="section depth" id="depth">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">02 — Capability depth</p>
+          <h2 class="section-title">How I think inside Odoo.</h2>
+          <p class="section-lede">
+            Not “I know Python and XML.” I hook the smallest correct extension point,
+            keep the ORM honest, and leave systems juniors can extend.
+          </p>
+        </header>
+
+        <div class="depth-grid reveal">
+          <article class="depth-item">
+            <p class="depth-num">01</p>
+            <h3>POS hybrid architecture</h3>
+            <p>
+              Offline UI, IndexedDB, bus notifications, session/order lifecycle, load mixin contracts,
+              and sync failure modes — mapped across 100+ POS-related modules in Odoo&nbsp;19 enterprise study notes.
+            </p>
+          </article>
+          <article class="depth-item">
+            <p class="depth-num">02</p>
+            <h3>Accounting &amp; reconciliation</h3>
+            <p>
+              Payment allocation, cheque cycles, fiscal e-receipts, COGS diagnostics, and report layouts
+              that finance teams actually accept in production.
+            </p>
+          </article>
+          <article class="depth-item">
+            <p class="depth-num">03</p>
+            <h3>Integration craft</h3>
+            <p>
+              REST bridges, remote POS order push, Salla sync, WhatsApp marketing hooks, and
+              defensive data-repair tooling when marketplace truth diverges from ERP truth.
+            </p>
+          </article>
+          <article class="depth-item">
+            <p class="depth-num">04</p>
+            <h3>Upgrade ownership</h3>
+            <p>
+              Hands-on migrations from 15 through 18/19 — views, JS assets, deprecated APIs,
+              and Odoo.sh version-bump discipline that actually reloads production code.
+            </p>
+          </article>
+          <article class="depth-item">
+            <p class="depth-num">05</p>
+            <h3>Teaching-grade architecture</h3>
+            <p>
+              Written junior-dev architecture guides (thinking loop → layer cake → smallest hook),
+              unit-testing guides, and POS/HR enterprise reference docs generated from live ASTs.
+            </p>
+          </article>
+          <article class="depth-item">
+            <p class="depth-num">06</p>
+            <h3>Algorithmic sharpness</h3>
+            <p>
+              1000+ problems across Codeforces, LeetCode, and CodeChef — the reason complex stock,
+              target, and recommendation logic stays clean under pressure.
+            </p>
+          </article>
         </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 OdooExpert. All rights reserved.</p>
-            <div class="social-links">
-                <a href="https://wa.me/+201064068366" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                <a href="https://www.linkedin.com/in/tarek-nady-447aa3158/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/Tarek-Nady" target="_blank"><i class="fab fa-github"></i></a>
-            </div>
+    <!-- PATH -->
+    <section class="section" id="path">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">03 — Path</p>
+          <h2 class="section-title">Senior track. Real ownership.</h2>
+        </header>
+
+        <div class="timeline reveal">
+          <article class="tl-item">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <p class="tl-when">Feb 2024 — Present · Remote Bahrain</p>
+            <h3>Abdulaal IT Solutions</h3>
+            <p class="tl-role">Senior Odoo Developer</p>
+            <p>Greenfield business systems, commerce integrations, inventory intelligence, and version upgrades.</p>
+            <ul>
+              <li>Complete customized car rental solution from scratch</li>
+              <li>Salla + WhatsApp marketing integrations</li>
+              <li>Education-sector custom solution end-to-end</li>
+              <li>Product tracker reports across full stock I/O</li>
+              <li>Maintaining and upgrading Odoo 15 → 16 → … → 18/19</li>
+            </ul>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <p class="tl-when">Jan 2023 — Jan 2024 · Cairo · Silver Partner</p>
+            <h3>Protech</h3>
+            <p class="tl-role">Senior Odoo Developer · Lead development environment</p>
+            <ul>
+              <li>Attendance ↔ HR integration</li>
+              <li>Full construction package</li>
+              <li>Product stock operation tracker</li>
+              <li>POS receipt integration with ETA Egypt</li>
+              <li>Cheque management cycle · BOM alternatives</li>
+            </ul>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <p class="tl-when">Mar 2022 — Dec 2022 · Cairo</p>
+            <h3>Apps-Masters</h3>
+            <p class="tl-role">Odoo Developer</p>
+            <p>
+              Designed and shipped the offline/online salesman POS with geofenced visits,
+              location tracking, and field-security constraints that define SmartSales.
+            </p>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <p class="tl-when">Apr 2021 — Feb 2022 · Freelance</p>
+            <h3>Independent Odoo Engineer</h3>
+            <p class="tl-role">Custom modules · Advanced reports · odoo.sh websites</p>
+            <p>Period analytics, statistical reports, and production sites such as jesar.odoo.com.</p>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <p class="tl-when">2016 — 2021 · Menofia University</p>
+            <h3>B.Sc. Computer &amp; Information Science</h3>
+            <p class="tl-role">Foundations that still show up in every ORM design decision</p>
+          </article>
         </div>
-    </footer>
-     
+      </div>
+    </section>
+
+    <!-- PROOF / STACK -->
+    <section class="section depth" id="proof">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">04 — Stack &amp; proof</p>
+          <h2 class="section-title">Tools I use when the ticket is ugly.</h2>
+        </header>
+
+        <div class="stack-wrap reveal">
+          <div class="stack-groups">
+            <div class="stack-group">
+              <h4>Odoo core</h4>
+              <div class="chips">
+                <span class="chip">Python ORM</span>
+                <span class="chip">OWL / JS</span>
+                <span class="chip">QWeb</span>
+                <span class="chip">XML views</span>
+                <span class="chip">Security / ACL</span>
+                <span class="chip">Wizards</span>
+                <span class="chip">Cron</span>
+                <span class="chip">odoo.sh</span>
+              </div>
+            </div>
+            <div class="stack-group">
+              <h4>Domains</h4>
+              <div class="chips">
+                <span class="chip">Point of Sale</span>
+                <span class="chip">Accounting</span>
+                <span class="chip">Inventory</span>
+                <span class="chip">Sales / CRM</span>
+                <span class="chip">HR</span>
+                <span class="chip">Website / eCom</span>
+                <span class="chip">Manufacturing BOM</span>
+              </div>
+            </div>
+            <div class="stack-group">
+              <h4>Engineering</h4>
+              <div class="chips">
+                <span class="chip">PostgreSQL</span>
+                <span class="chip">REST / JSON-RPC</span>
+                <span class="chip">Docker / Linux</span>
+                <span class="chip">Git</span>
+                <span class="chip">Redis caching</span>
+                <span class="chip">Postman</span>
+                <span class="chip">PyCharm</span>
+                <span class="chip">openpyxl</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="proof-panel">
+            <h3>What employers get on day one</h3>
+            <p>
+              A senior who can own a vertical — diagnose production stock mismatches,
+              ship a POS extension without breaking offline sync, and document the
+              architecture so the next developer does not start from zero.
+            </p>
+            <div class="proof-stats">
+              <div class="proof-stat">
+                <strong>Odoo 19</strong>
+                <span>Enterprise POS reference authored</span>
+              </div>
+              <div class="proof-stat">
+                <strong>Hireable</strong>
+                <span>Open to senior / lead roles</span>
+              </div>
+              <div class="proof-stat">
+                <strong>EN / AR</strong>
+                <span>Professional bilingual delivery</span>
+              </div>
+              <div class="proof-stat">
+                <strong>Partner-ready</strong>
+                <span>Silver-partner lead experience</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMOS -->
+    <section class="section videos" id="demos">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">05 — Walkthroughs</p>
+          <h2 class="section-title">See the systems move.</h2>
+          <p class="section-lede">
+            Selected demos from real builds. For NotebookLM-style animated explainers of each system,
+            use the source packs in <code>notebooklm/</code> on this repo.
+          </p>
+        </header>
+
+        <div class="video-grid reveal">
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/8gIbKI1tD1E?start=10"
+                title="Odoo system walkthrough 1"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>
+            <h3>Field &amp; POS operations</h3>
+            <p>Sales flow and operational UI from production customizations.</p>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/bckkXJNauHM"
+                title="Odoo system walkthrough 2"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>
+            <h3>Module deep dive</h3>
+            <p>Custom business logic presented end-to-end for stakeholders.</p>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/rlKkxpV3ZFo"
+                title="Odoo system walkthrough 3"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>
+            <h3>Reporting &amp; documents</h3>
+            <p>Printables and analytical outputs that finance and ops trust.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <p class="availability"><i></i> Open to senior Odoo roles &amp; retained consulting</p>
+            <h2>If your ERP needs someone who goes deeper than tickets — talk to me.</h2>
+            <p class="lede">
+              I am strongest where POS, stock, accounting, and integrations collide.
+              Remote-first. Cairo-based. Fast to production.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="mailto:tarek.nady98@gmail.com">Email Tarek</a>
+              <a class="btn btn-ghost" href="assets/Tarek-Nady-CV.pdf" download>Download CV</a>
+            </div>
+          </div>
+          <div class="contact-aside">
+            <p>Direct channels. No form maze.</p>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:tarek.nady98@gmail.com">
+                tarek.nady98@gmail.com
+                <span>Email</span>
+              </a>
+              <a class="contact-link" href="tel:+2001064068366">
+                +20 010 6406 8366
+                <span>Phone</span>
+              </a>
+              <a class="contact-link" href="https://www.linkedin.com/in/tarek-nady-447aa3158/" target="_blank" rel="noopener">
+                LinkedIn profile
+                <span>LinkedIn</span>
+              </a>
+              <a class="contact-link" href="https://github.com/Tarek-Nady" target="_blank" rel="noopener">
+                github.com/Tarek-Nady
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Tarek Nady Mansour</strong> · Senior Odoo Systems Engineer</p>
+      <p>© <span data-year></span> · Built for employers who read past the buzzwords</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
 </body>
-
 </html>
